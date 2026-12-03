@@ -306,6 +306,10 @@
               <input id="fCondition" type="text" value="Pre-Owned — Tested &amp; Working" />
             </div>
             <div class="field">
+              <label for="fWarranty">Warranty <span class="opt">(optional — write your own, e.g. 7 Days Shop Warranty / No Warranty)</span></label>
+              <input id="fWarranty" type="text" placeholder="e.g. 7 Days Shop Warranty" />
+            </div>
+            <div class="field">
               <label for="fAmount">Amount (₹) <span class="req">*</span></label>
               <input id="fAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 8500" />
             </div>
@@ -332,7 +336,7 @@
               <div class="memo-tag">CASH MEMO</div>
             </div>
             <div class="memo-body">
-              <h3 class="memo-title">SALE OF PRE-OWNED DEVICE</h3>
+              <h3 class="memo-title">SALE OF REFURBISHED OR PRE-OWNED DEVICE</h3>
               <div class="memo-meta">
                 <span>Memo No: <b id="mNo"></b></span>
                 <span>Date: <b id="mDate"></b></span>
@@ -500,6 +504,7 @@
         var fRam = document.getElementById("fRam");
         var fColour = document.getElementById("fColour");
         var fCondition = document.getElementById("fCondition");
+        var fWarranty = document.getElementById("fWarranty");
         var fAmount = document.getElementById("fAmount");
         var pastList = document.getElementById("pastList");
         var btnWhats = document.getElementById("btnWhats");
@@ -539,6 +544,7 @@
           if (m.colour) specBits.push("Colour: " + esc(m.colour));
           if (specBits.length) dev += '<div class="dev-line">' + specBits.join(" &nbsp;|&nbsp; ") + "</div>";
           if (m.condition) dev += '<div class="dev-line">Condition: ' + esc(m.condition) + "</div>";
+          if (m.warranty) dev += '<div class="dev-line">Warranty: <b>' + esc(m.warranty) + "</b></div>";
           document.getElementById("mDevice").innerHTML = dev;
 
           document.getElementById("mAmount").textContent = inr(m.amount);
@@ -550,6 +556,7 @@
             "Your Cash Memo details:\n" +
             "Device: " + m.device + " (Pre-Owned)\n" +
             "IMEI No: " + m.imei + "\n" +
+            (m.warranty ? "Warranty: " + m.warranty + "\n" : "") +
             "Amount: " + inr(m.amount) + "\n" +
             "Memo No: " + padNo(m.no) + "\n" +
             "Date: " + fmtDate(m.date) + "\n\n" +
@@ -609,6 +616,7 @@
             ram: fRam.value.trim(),
             colour: fColour.value.trim(),
             condition: fCondition.value.trim(),
+            warranty: fWarranty.value.trim(),
             amount: amount
           };
           var memos = loadMemos();
